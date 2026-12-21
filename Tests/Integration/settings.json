@@ -1,0 +1,35 @@
+{
+    "workbench.editor.closeEmptyGroups": false,
+    "workbench.startupEditor": "none",
+    "workbench.enableExperiments": false,
+    "window.restoreWindows": "none",
+    "security.workspace.trust.enabled": false,
+    "update.mode": "none",
+    "windowLayouts.layouts": {
+        "Test": {
+            "Columns": [{ "Kind": "chats" }, { "Kind": "chats" }, { "Kind": "files", "Width": 2 }],
+            "TerminalHeight": 15
+        },
+        "Bare": {
+            "Columns": [{ "Kind": "chats" }, { "Kind": "chats" }, { "Kind": "files", "Width": 2 }],
+            "TerminalHeight": 15,
+            "SideBar": false,
+            "Panel": false,
+            "SecondarySideBar": false
+        },
+        "With Side Bar and Panel": {
+            "Columns": [{ "Kind": "chats" }, { "Kind": "chats" }, { "Kind": "files", "Width": 2 }],
+            "TerminalHeight": 15,
+            "SideBar": true,
+            "Panel": true,
+            "SecondarySideBar": false
+        },
+        "Philips 48\" Display": {
+            "Columns": [{ "Kind": "chats" }, { "Kind": "chats" }, { "Kind": "files", "Width": 2 }],
+            "TerminalHeight": 15
+        },
+        "Broken": {
+            "Columns": [{ "Kind": "chat" }]
+        }
+    }
+}

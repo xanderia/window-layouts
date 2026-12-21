@@ -1,0 +1,112 @@
+{
+    "name": "window-layouts",
+    "displayName": "Window Layouts",
+    "description": "Arranges the main window into a named layout: editor columns for Claude Code chats or files, a terminal pane, the side bars and the panel.",
+    "version": "0.3.0",
+    "publisher": "xanderia",
+    "license": "MIT",
+    "icon": "Assets/Icon.png",
+    "homepage": "https://github.com/xanderia/window-layouts#readme",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/xanderia/window-layouts.git"
+    },
+    "bugs": {
+        "url": "https://github.com/xanderia/window-layouts/issues"
+    },
+    "engines": {
+        "vscode": "^1.143.0"
+    },
+    "categories": ["Other"],
+    "keywords": ["layout", "window", "editor groups", "columns", "terminal", "claude code", "workspace"],
+    "main": "./Extension.js",
+    "activationEvents": [],
+    "extensionKind": ["ui"],
+    "contributes": {
+        "commands": [
+            {
+                "command": "windowLayouts.apply",
+                "title": "Apply Layout…",
+                "category": "Window Layouts"
+            },
+            {
+                "command": "windowLayouts.capture",
+                "title": "Capture Current Layout…",
+                "category": "Window Layouts"
+            }
+        ],
+        "configuration": {
+            "title": "Window Layouts",
+            "properties": {
+                "windowLayouts.layouts": {
+                    "type": "object",
+                    "default": {},
+                    "scope": "window",
+                    "markdownDescription": "Window layouts by name, such as the display each is for. Only the user settings are read: a layout in a workspace's settings is ignored. `Window Layouts: Capture Current Layout…` adds one from the window as it is.",
+                    "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["Columns"],
+                        "properties": {
+                            "Columns": {
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 9,
+                                "description": "The editor columns, left to right.",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": ["Kind"],
+                                    "properties": {
+                                        "Kind": {
+                                            "enum": ["chats", "files", "any"],
+                                            "enumDescriptions": ["Claude Code chats", "Files, terminals and every other tab", "Either; never sorted"]
+                                        },
+                                        "Width": {
+                                            "type": "number",
+                                            "exclusiveMinimum": 0,
+                                            "default": 1,
+                                            "description": "Relative width: each column gets its share of the sum of all widths."
+                                        }
+                                    }
+                                }
+                            },
+                            "TerminalHeight": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 90,
+                                "default": 0,
+                                "description": "Percent of the last column's height for a terminal pane under it; 0 for none."
+                            },
+                            "SideBar": {
+                                "type": "boolean",
+                                "description": "Show the primary side bar; left out, it stays as it is."
+                            },
+                            "Panel": {
+                                "type": "boolean",
+                                "description": "Show the panel; left out, it stays as it is."
+                            },
+                            "SecondarySideBar": {
+                                "type": "boolean",
+                                "description": "Show the secondary side bar; left out, it stays as it is."
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "scripts": {
+        "build": "bun Scripts/Build.ts",
+        "install-extension": "bun Scripts/Build.ts --install --profile ALEX",
+        "check": "tsc --noEmit && bun test Tests/Layout.test.ts",
+        "test-integration": "bun Tests/Integration/Run.ts"
+    },
+    "devDependencies": {
+        "@types/bun": "1.4.5",
+        "@types/vscode": "1.140.0",
+        "@vscode/vsce": "4.1.1",
+        "ovsx": "1.5.0",
+        "typescript": "7.0.2"
+    }
+}
