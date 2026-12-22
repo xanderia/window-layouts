@@ -2,7 +2,7 @@
     "name": "window-layouts",
     "displayName": "Window Layouts",
     "description": "Arranges the main window into a named layout: editor columns for Claude Code chats or files, a terminal pane, the side bars and the panel.",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "publisher": "xanderia",
     "license": "MIT",
     "icon": "Assets/Icon.png",
