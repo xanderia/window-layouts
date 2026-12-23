@@ -22,7 +22,7 @@ declare namespace XND.IDE.WindowLayouts
 
 
 
-    // As stored in the settings. The three parts are optional: left out, the part stays as it is.
+    // As stored in the settings. The four parts are optional: left out, the part stays as it is.
     type Layout =
     {
         Columns:                                                Column[]
@@ -31,6 +31,8 @@ declare namespace XND.IDE.WindowLayouts
         SideBar?:                                               boolean
         Panel?:                                                 boolean
         SecondarySideBar?:                                      boolean
+        // A setting, not window state: it shows or hides the status bar in every window of the profile.
+        StatusBar?:                                             boolean
     }
 
 

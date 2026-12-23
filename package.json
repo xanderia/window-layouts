@@ -1,8 +1,8 @@
 {
     "name": "window-layouts",
     "displayName": "Window Layouts",
-    "description": "Arranges the main window into a named layout: editor columns for Claude Code chats or files, a terminal pane, the side bars and the panel.",
-    "version": "0.3.1",
+    "description": "Arranges the main window into a named layout: editor columns for Claude Code chats or files, a terminal pane, the side bars, the panel and the status bar.",
+    "version": "0.4.0",
     "publisher": "xanderia",
     "license": "MIT",
     "icon": "Assets/Icon.png",
@@ -89,6 +89,10 @@
                             "SecondarySideBar": {
                                 "type": "boolean",
                                 "description": "Show the secondary side bar; left out, it stays as it is."
+                            },
+                            "StatusBar": {
+                                "type": "boolean",
+                                "description": "Show the status bar, in every window of the profile (it sets workbench.statusBar.visible); left out, it stays as it is."
                             }
                         }
                     }

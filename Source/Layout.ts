@@ -17,7 +17,7 @@ type TabKind =                                                  XND.IDE.WindowLa
 export const MaxColumns =                                       9
 export const MaxTerminalHeight =                                90
 const ColumnKinds: readonly ColumnKind[] =                      ["chats", "files", "any"]
-const LayoutKeys =                                              new Set(["Columns", "TerminalHeight", "SideBar", "Panel", "SecondarySideBar"])
+const LayoutKeys =                                              new Set(["Columns", "TerminalHeight", "SideBar", "Panel", "SecondarySideBar", "StatusBar"])
 const ColumnKeys =                                              new Set(["Kind", "Width"])
 
 
@@ -72,7 +72,7 @@ export function validateLayout(Value: unknown): XND.IDE.WindowLayouts.Validation
     }
 
     const Layout: Layout = { Columns, TerminalHeight }
-    for (const Part of ["SideBar", "Panel", "SecondarySideBar"] as const)
+    for (const Part of ["SideBar", "Panel", "SecondarySideBar", "StatusBar"] as const)
     {
         if (Value[Part] === undefined)
         {

@@ -1,12 +1,12 @@
 import * as vscode from "vscode"
 
 import { buildEditorLayout, captureLayout, countLeaves, getGroupCount, getGroupLocks, getLayoutDeviation, getNextStep, validateLayout } from "./Layout"
-import { Commands, focusGroup, moveTabs, openTerminal, readEditorLayout, readGroups, setLock, setParts } from "./Workbench"
+import { Commands, focusGroup, isStatusBarVisible, moveTabs, openTerminal, readEditorLayout, readGroups, setLock, setParts } from "./Workbench"
 
 
 
 // Window Layouts: two commands. Apply arranges the main window into a named layout from the user settings:
-// the side bars and the panel, the editor columns and a terminal pane under the last one, then the tabs (chats to
+// the side bars, the panel and the status bar, the editor columns and a terminal pane under the last one, then the tabs (chats to
 // chat columns, files to file columns, a terminal into the pane), then the group locks. Capture saves the window as
 // it is as a layout. Layouts live only in the user settings of the active profile: Capture writes nowhere else,
 // and Apply reads nothing else, so a repository's workspace settings can neither add nor change one.
@@ -166,6 +166,7 @@ async function applyLayout(Argument: unknown): Promise<XND.IDE.WindowLayouts.Res
 
 
 // The argument is `{ layout: name, parts?: { SideBar, Panel, SecondarySideBar } }` or nothing, which asks for both.
+// The status bar is read, not asked for.
 async function captureCurrentLayout(Argument: unknown): Promise<XND.IDE.WindowLayouts.CaptureResult>
 {
     const fail = (Message: string): XND.IDE.WindowLayouts.CaptureResult =>
@@ -212,7 +213,7 @@ async function captureCurrentLayout(Argument: unknown): Promise<XND.IDE.WindowLa
         return { captured: false, error: "no parts chosen" }
     }
 
-    const Layout = { ...Capture.Layout, ...Parts }
+    const Layout = { ...Capture.Layout, ...Parts, StatusBar: isStatusBarVisible() }
     await vscode.workspace.getConfiguration(Section).update(LayoutsKey, { ...Layouts, [Name]: Layout }, vscode.ConfigurationTarget.Global)
     void vscode.window.showInformationMessage(`Window Layouts: saved "${Name}" to the user settings.`)
     return { captured: true, Layout: Name }
@@ -220,7 +221,7 @@ async function captureCurrentLayout(Argument: unknown): Promise<XND.IDE.WindowLa
 
 
 
-// No API tells whether a part is shown, so Capture asks; a replaced layout's choices come pre-ticked.
+// No API tells whether a side bar or the panel is shown, so Capture asks; a replaced layout's choices come pre-ticked.
 async function askParts(Previous: XND.IDE.WindowLayouts.Layout | null): Promise<Pick<XND.IDE.WindowLayouts.Layout, "SideBar" | "Panel" | "SecondarySideBar"> | undefined>
 {
     const Items =

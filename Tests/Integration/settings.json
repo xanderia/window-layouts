@@ -24,6 +24,16 @@
             "Panel": true,
             "SecondarySideBar": false
         },
+        "Without Status Bar": {
+            "Columns": [{ "Kind": "chats" }, { "Kind": "chats" }, { "Kind": "files", "Width": 2 }],
+            "TerminalHeight": 15,
+            "StatusBar": false
+        },
+        "With Status Bar": {
+            "Columns": [{ "Kind": "chats" }, { "Kind": "chats" }, { "Kind": "files", "Width": 2 }],
+            "TerminalHeight": 15,
+            "StatusBar": true
+        },
         "Philips 48\" Display": {
             "Columns": [{ "Kind": "chats" }, { "Kind": "chats" }, { "Kind": "files", "Width": 2 }],
             "TerminalHeight": 15

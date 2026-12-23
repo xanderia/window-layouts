@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Layouts can show or hide the status bar: `StatusBar`. Capture records it by itself.
+- README: a section for coding agents and scripts, with every rule of the format, and an example keybinding.
+
 ## 0.3.1
 
 - New icon: the detailed lion head, in high resolution. Nothing else changed.

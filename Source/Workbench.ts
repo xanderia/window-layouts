@@ -32,6 +32,8 @@ export const Commands =
     HideSecondarySideBar:                                       "workbench.action.closeAuxiliaryBar",
 } as const
 
+// The status bar has no show or hide command, only a toggle over this setting; unlike the other parts, it can be read.
+const StatusBarSetting =                                        "statusBar.visible"
 const WaitTimeout =                                             5000
 const WaitInterval =                                            25
 
@@ -152,7 +154,7 @@ export async function setLock(Index: number, Lock: XND.IDE.WindowLayouts.Lock): 
 
 
 
-// Shows or hides the side bars and the panel; a part the layout leaves out stays as it is.
+// Shows or hides the side bars, the panel and the status bar; a part the layout leaves out stays as it is.
 export async function setParts(Layout: XND.IDE.WindowLayouts.Layout): Promise<void>
 {
     const Parts =
@@ -168,6 +170,17 @@ export async function setParts(Layout: XND.IDE.WindowLayouts.Layout): Promise<vo
             await vscode.commands.executeCommand(isShown ? Show : Hide)
         }
     }
+    if (Layout.StatusBar !== undefined && Layout.StatusBar !== isStatusBarVisible())
+    {
+        await vscode.workspace.getConfiguration("workbench").update(StatusBarSetting, Layout.StatusBar, vscode.ConfigurationTarget.Global)
+    }
+}
+
+
+
+export function isStatusBarVisible(): boolean
+{
+    return vscode.workspace.getConfiguration("workbench").get<boolean>(StatusBarSetting, true)
 }
 
 

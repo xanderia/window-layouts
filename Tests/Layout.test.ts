@@ -92,10 +92,10 @@ describe("validateLayout", () =>
 {
     test("accepts a layout and gives columns without a width the width 1", () =>
     {
-        expect(validateLayout({ Columns: [{ Kind: "chats" }, { Kind: "files", Width: 2 }], SideBar: false })).toEqual(
+        expect(validateLayout({ Columns: [{ Kind: "chats" }, { Kind: "files", Width: 2 }], SideBar: false, StatusBar: false })).toEqual(
         {
             isValid: true,
-            Layout: { Columns: [{ Kind: "chats", Width: 1 }, { Kind: "files", Width: 2 }], TerminalHeight: 0, SideBar: false },
+            Layout: { Columns: [{ Kind: "chats", Width: 1 }, { Kind: "files", Width: 2 }], TerminalHeight: 0, SideBar: false, StatusBar: false },
         })
     })
 
@@ -110,6 +110,7 @@ describe("validateLayout", () =>
         ["a zero width", { Columns: [{ Kind: "any", Width: 0 }] }, "column 1: \"Width\" must be a number above 0"],
         ["a terminal above 90 %", { Columns: [{ Kind: "any" }], TerminalHeight: 95 }, "\"TerminalHeight\" must be a percentage from 0 to 90"],
         ["a part that is not a boolean", { Columns: [{ Kind: "any" }], Panel: "yes" }, "\"Panel\" must be true or false"],
+        ["a status bar that is not a boolean", { Columns: [{ Kind: "any" }], StatusBar: 1 }, "\"StatusBar\" must be true or false"],
     ])("rejects %s", (_Name, Value, Error) =>
     {
         expect(validateLayout(Value)).toEqual({ isValid: false, Error })

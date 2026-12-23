@@ -121,6 +121,14 @@ function getWidth(Layout: XND.IDE.WindowLayouts.EditorLayout): number
 
 
 
+// The last column's height: its files group and the terminal pane under it.
+function getHeight(Layout: XND.IDE.WindowLayouts.EditorLayout): number
+{
+    return Layout.groups.at(-1)!.groups!.reduce((Sum, Group) => Sum + (Group.size ?? 0), 0)
+}
+
+
+
 async function runTests(): Promise<void>
 {
     await check("every command the extension runs exists", async () =>
@@ -195,8 +203,18 @@ async function runTests(): Promise<void>
         assert((await apply("Bare")).applied, "Bare")
         const Hidden = await readEditorLayout()
         assert(getWidth(Hidden) > getWidth(Shown), `width ${getWidth(Shown)} → ${getWidth(Hidden)}`)
-        const getHeight = (Layout: XND.IDE.WindowLayouts.EditorLayout) => Layout.groups.at(-1)!.groups!.reduce((Sum, Group) => Sum + (Group.size ?? 0), 0)
         assert(getHeight(Hidden) > getHeight(Shown), `height ${getHeight(Shown)} → ${getHeight(Hidden)}`)
+    })
+
+    await check("StatusBar hides and shows the status bar, and a layout without it leaves it alone", async () =>
+    {
+        const isVisible = () => vscode.workspace.getConfiguration("workbench").get<boolean>("statusBar.visible")
+        assert((await apply("With Status Bar")).applied && isVisible() === true, "With Status Bar")
+        const Shown = getHeight(await readEditorLayout())
+        assert((await apply("Without Status Bar")).applied && isVisible() === false, "Without Status Bar")
+        const Hidden = getHeight(await readEditorLayout())
+        assert(Hidden > Shown, `height ${Shown} → ${Hidden}`)
+        assert((await apply("Test")).applied && isVisible() === false, "Test changed the status bar")
     })
 
     await check("a layout whose name holds a quote applies", async () =>
@@ -211,6 +229,7 @@ async function runTests(): Promise<void>
         assert(Captured.captured, JSON.stringify(Captured))
         const Values = vscode.workspace.getConfiguration("windowLayouts").inspect<Record<string, unknown>>("layouts")
         assert(Values?.globalValue?.["Captured"] !== undefined, "not in the user settings")
+        assert((Values.globalValue["Captured"] as XND.IDE.WindowLayouts.Layout).StatusBar === false, "the hidden status bar was not captured")
         assert(Values?.workspaceValue === undefined, "written to the workspace")
         const Result = await apply("Captured")
         assert(Result.applied && Result.Steps === 0, JSON.stringify(Result))
